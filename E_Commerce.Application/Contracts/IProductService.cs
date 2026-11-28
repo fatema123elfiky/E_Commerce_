@@ -8,7 +8,7 @@ namespace E_Commerce.Application.Contracts
     {
         Task<Result<IReadOnlyList<ProductDto>>> GetAllProductsAsync();
         Task<Result<ProductDto>> GetProductByIdAsync(int id);
-        Task<Result<BrandDto>> GetAllBrandsAsync();
-        Task<Result<TypeDto>> GetAllTypesAsync();
+        Task<Result<IReadOnlyList<BrandDto>>> GetAllBrandsAsync();
+        Task<Result<IReadOnlyList<TypeDto>>> GetAllTypesAsync();
     }
 }

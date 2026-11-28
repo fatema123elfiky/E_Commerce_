@@ -13,11 +13,14 @@ namespace E_Commerce.Infrastructure.Repositories
     {
         private readonly Dictionary<string, object> repos = [];
         private readonly ECommerceDbContext dbContext;
-
-        public UnitOfWork(ECommerceDbContext dbContext)
+     
+        public UnitOfWork(ECommerceDbContext dbContext,IProductRepository productRepository)
         {
             this.dbContext = dbContext;
+            this.productRepository = productRepository;
         }
+
+        public IProductRepository productRepository { get; }
 
         public IGenericRepository<TEntity, TKey> GetRepository<TEntity, TKey>() where TEntity : BaseEntity<TKey>, new()
         {

@@ -12,7 +12,7 @@ namespace E_Commerce.Infrastructure.Repositories
 {
     internal class GenericRepository<TEntity, TKey> : IGenericRepository<TEntity, TKey> where TEntity : BaseEntity<TKey>, new()
     {
-        private readonly ECommerceDbContext dbContext;
+        protected readonly ECommerceDbContext dbContext;
 
         public GenericRepository(ECommerceDbContext dbContext)
         {

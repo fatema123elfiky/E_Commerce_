@@ -1,5 +1,6 @@
 
 using E_Commerce.API.Extensions;
+using E_Commerce.Application.Extensions;
 using E_Commerce.Domain.Contracts;
 using E_Commerce.Infrastructure.Extensions;
 
@@ -20,6 +21,7 @@ namespace E_Commerce.API
            
             // DI part before build
             builder.Services.RegisterInfrastructure(builder.Configuration);
+            builder.Services.AddApplicationService();
 
 
             var app = builder.Build();

@@ -9,6 +9,7 @@ namespace E_Commerce.Domain.Contracts
 {
     public interface IUnitOfWork
     {
+        public IProductRepository productRepository { get; }
         Task<int> SaveChangesAsync();
         IGenericRepository<TEntity, TKey> GetRepository<TEntity, TKey>() where TEntity : BaseEntity<TKey>, new();
     }
