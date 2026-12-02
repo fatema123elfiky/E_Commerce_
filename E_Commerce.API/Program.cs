@@ -1,11 +1,14 @@
 
+using E_Commerce.API.Extensions;
+using E_Commerce.Application.Extensions;
+using E_Commerce.Domain.Contracts;
 using E_Commerce.Infrastructure.Extensions;
 
 namespace E_Commerce.API
 {
     public class Program
     {
-        public static void Main(string[] args)
+        public static async Task Main(string[] args)
         {
             var builder = WebApplication.CreateBuilder(args);
 
@@ -15,14 +18,20 @@ namespace E_Commerce.API
             // Learn more about configuring Swagger/OpenAPI at https://aka.ms/aspnetcore/swashbuckle
             builder.Services.AddEndpointsApiExplorer();
             builder.Services.AddSwaggerGen();
+           
+            // DI part before build
             builder.Services.RegisterInfrastructure(builder.Configuration);
+            builder.Services.AddApplicationService();
 
 
             var app = builder.Build();
 
+            // for less code we extended
+            await app.SeedAndMigrateDataAsync();
+
             // Configure the HTTP request pipeline.
             if (app.Environment.IsDevelopment())
-            {
+            { 
                 app.UseSwagger();
                 app.UseSwaggerUI();
             }
