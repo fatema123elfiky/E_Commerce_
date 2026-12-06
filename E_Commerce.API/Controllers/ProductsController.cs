@@ -1,6 +1,7 @@
 ﻿using E_Commerce.Application.Common;
 using E_Commerce.Application.Contracts;
 using E_Commerce.Application.DTOs.Products;
+using E_Commerce.Application.DTOs.Requests;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 
@@ -27,9 +28,15 @@ namespace E_Commerce.API.Controllers
         [ProducesResponseType(typeof(ProductDto),StatusCodes.Status200OK)]
         [ProducesResponseType(typeof(ProblemDetails),StatusCodes.Status404NotFound)]
 
-        public async Task<ActionResult<IReadOnlyList<ProductDto>>> GetAllProducts()
+
+        // take brand and type ID as query paramter , body , route parameter
+        // query parameter is the best for filtering as allow nullable values
+        // while route parameter is must to be assigned 
+
+        // we made it from query as by default from body as complex parameter
+        public async Task<ActionResult<IReadOnlyList<ProductDto>>> GetAllProducts([FromQuery]ProductQueryParams queryParams)
         {
-            var result = await _productService.GetAllProductsAsync();
+            var result = await _productService.GetAllProductsAsync(queryParams);
             return ToActionResult(result); // that Ok returns 200 status code with the result in file json
         }
 

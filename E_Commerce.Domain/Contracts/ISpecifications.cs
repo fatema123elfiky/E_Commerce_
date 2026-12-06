@@ -1,0 +1,19 @@
+﻿using E_Commerce.Domain.Entities.Common;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Linq.Expressions;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace E_Commerce.Domain.Contracts
+{
+
+    // that datatype that controls the parts of queries
+    public interface ISpecifications<TEntity,Tkey> where TEntity : BaseEntity<Tkey> , new()
+    {
+        ICollection<Expression<Func<TEntity,object>>> IncludeExpressions { get; }
+        Expression<Func<TEntity, bool>> Criteria { get; }
+
+    }
+}

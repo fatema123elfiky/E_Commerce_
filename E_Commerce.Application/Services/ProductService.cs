@@ -2,6 +2,8 @@
 using E_Commerce.Application.Common;
 using E_Commerce.Application.Contracts;
 using E_Commerce.Application.DTOs.Products;
+using E_Commerce.Application.DTOs.Requests;
+using E_Commerce.Application.Specifications;
 using E_Commerce.Domain.Contracts;
 using E_Commerce.Domain.Entities;
 using System;
@@ -32,9 +34,11 @@ namespace E_Commerce.Application.Services
         
         }
 
-        public async Task<Result<IReadOnlyList<ProductDto>>> GetAllProductsAsync()
+        public async Task<Result<IReadOnlyList<ProductDto>>> GetAllProductsAsync(ProductQueryParams queryParams)
         {
-            var products = await _unitOfWork.productRepository.GetAllProductsWithBrandAndType();
+            var spec = new ProductWithTypeAndBrandSpec(queryParams);
+            var products = await _unitOfWork.GetRepository<Product, int>().GetAllAsync(spec);
+           
             var data = _mapper.Map<IReadOnlyList<ProductDto>>(products);
 
             return Result<IReadOnlyList<ProductDto>>.Ok(data);
@@ -50,7 +54,8 @@ namespace E_Commerce.Application.Services
 
         public async Task<Result<ProductDto>> GetProductByIdAsync(int id)
         {
-            var product = await _unitOfWork.GetRepository<Product, int>().GetByIdAsync(id);
+            var spec = new ProductWithTypeAndBrandSpec(id);
+            var product = await _unitOfWork.GetRepository<Product, int>().GetByIdAsync(spec);
             if (product == null)
                 return Result<ProductDto>.Fail(Error.NotFound("product not found",$"product with id {id} not found"));
             return Result<ProductDto>.Ok(_mapper.Map<ProductDto>(product));

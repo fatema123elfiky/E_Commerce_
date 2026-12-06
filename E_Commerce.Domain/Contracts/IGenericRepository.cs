@@ -13,6 +13,8 @@ namespace E_Commerce.Domain.Contracts
         public void Update(TEntity entity);
         public void Remove(TEntity entity);
         Task<TEntity?> GetByIdAsync(TKey id);
+        Task<TEntity?> GetByIdAsync(ISpecifications<TEntity, TKey> spec);
         Task<IReadOnlyList<TEntity>> GetAllAsync();
+        Task<IReadOnlyList<TEntity>> GetAllAsync(ISpecifications<TEntity,TKey> spec);
     }
 }
