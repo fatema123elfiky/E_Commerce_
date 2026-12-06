@@ -39,6 +39,13 @@ namespace E_Commerce.Infrastructure.Specifications
                 {
                     query = query.OrderByDescending(spec.OrderByDescending);
                 }
+
+
+                // after order and filteration then apply pagination
+                if (spec.IsPaginated)
+                {
+                    query = query.Skip(spec.Skip).Take(spec.Take);
+                }
             }
             return query;
         }

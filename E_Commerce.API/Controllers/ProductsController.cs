@@ -34,7 +34,7 @@ namespace E_Commerce.API.Controllers
         // while route parameter is must to be assigned 
 
         // we made it from query as by default from body as complex parameter
-        public async Task<ActionResult<IReadOnlyList<ProductDto>>> GetAllProducts([FromQuery]ProductQueryParams queryParams)
+        public async Task<ActionResult<PaginatedResult<ProductDto>>> GetAllProducts([FromQuery]ProductQueryParams queryParams)
         {
             var result = await _productService.GetAllProductsAsync(queryParams);
             return ToActionResult(result); // that Ok returns 200 status code with the result in file json
