@@ -13,11 +13,25 @@ namespace E_Commerce.Application.Specifications
     {
         public ICollection<Expression<Func<TEntity, object>>> IncludeExpressions { get; } = [];
 
-        public Expression<Func<TEntity, bool>> Criteria { get; private set; } 
+        public Expression<Func<TEntity, bool>> Criteria { get; private set; }
+
+        public Expression<Func<TEntity, object>> OrderBy { get; private set; }
+
+        public Expression<Func<TEntity, object>> OrderByDescending { get; private set; }
 
         protected BaseSpecification(Expression<Func<TEntity, bool>> cond)
         {
             Criteria = cond;
+        }
+
+        protected void AddOrderBy(Expression<Func<TEntity, object>> orderByExpression)
+        {
+            OrderBy = orderByExpression;
+        }
+
+        protected void AddOrderByDescending(Expression<Func<TEntity, object>> orderByDescExpression)
+        {
+            OrderByDescending = orderByDescExpression;
         }
 
         // not to be seen outside and that operation  done by concerte specifications

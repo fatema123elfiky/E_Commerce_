@@ -1,4 +1,5 @@
-﻿using E_Commerce.Application.DTOs.Requests;
+﻿using E_Commerce.Application.Common;
+using E_Commerce.Application.DTOs.Requests;
 using E_Commerce.Domain.Entities;
 using System;
 using System.Collections.Generic;
@@ -18,6 +19,25 @@ namespace E_Commerce.Application.Specifications
         {
             AddInclude(x=>x.ProductType);
             AddInclude(x => x.ProductBrand);
+
+            switch (queryParams.Sort)
+            {
+                case ProductSortingOptions.NameAsc:
+                    AddOrderBy(x => x.Name);
+                    break;
+                case ProductSortingOptions.NameDesc:
+                    AddOrderByDescending(x => x.Name);
+                    break;
+                case ProductSortingOptions.PriceAsc:
+                    AddOrderBy(x => x.Price);
+                    break;
+                case ProductSortingOptions.PriceDesc:
+                    AddOrderByDescending(x => x.Price);
+                    break;
+                default:
+                    AddOrderBy(x => x.Name);
+                    break;
+            }
         }
         public ProductWithTypeAndBrandSpec(int id) : base(x=>x.Id == id)
         {
