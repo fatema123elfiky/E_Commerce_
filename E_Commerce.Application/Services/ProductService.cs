@@ -2,6 +2,8 @@
 using E_Commerce.Application.Common;
 using E_Commerce.Application.Contracts;
 using E_Commerce.Application.DTOs.Products;
+using E_Commerce.Application.DTOs.Requests;
+using E_Commerce.Application.Specifications;
 using E_Commerce.Domain.Contracts;
 using E_Commerce.Domain.Entities;
 using System;
@@ -32,12 +34,19 @@ namespace E_Commerce.Application.Services
         
         }
 
-        public async Task<Result<IReadOnlyList<ProductDto>>> GetAllProductsAsync()
+        public async Task<Result<PaginatedResult<ProductDto>>> GetAllProductsAsync(ProductQueryParams queryParams)
         {
-            var products = await _unitOfWork.productRepository.GetAllProductsWithBrandAndType();
-            var data = _mapper.Map<IReadOnlyList<ProductDto>>(products);
+            var spec = new ProductWithTypeAndBrandSpec(queryParams);
+            var countspec = new ProductCountSpecifications(queryParams);
 
-            return Result<IReadOnlyList<ProductDto>>.Ok(data);
+
+            var Count = await _unitOfWork.GetRepository<Product, int>().CountAsync(countspec);
+
+            var products = await _unitOfWork.GetRepository<Product, int>().GetAllAsync(spec);
+           
+            var data = _mapper.Map<IReadOnlyList<ProductDto>>(products);
+            var result = new PaginatedResult<ProductDto>(queryParams.PageIndex, queryParams.PageSize, Count, data);
+            return Result<PaginatedResult<ProductDto>>.Ok(result);
         }
 
         public async Task<Result<IReadOnlyList<TypeDto>>> GetAllTypesAsync()
@@ -50,7 +59,8 @@ namespace E_Commerce.Application.Services
 
         public async Task<Result<ProductDto>> GetProductByIdAsync(int id)
         {
-            var product = await _unitOfWork.GetRepository<Product, int>().GetByIdAsync(id);
+            var spec = new ProductWithTypeAndBrandSpec(id);
+            var product = await _unitOfWork.GetRepository<Product, int>().GetByIdAsync(spec);
             if (product == null)
                 return Result<ProductDto>.Fail(Error.NotFound("product not found",$"product with id {id} not found"));
             return Result<ProductDto>.Ok(_mapper.Map<ProductDto>(product));
