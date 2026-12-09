@@ -37,10 +37,15 @@ namespace E_Commerce.Application.Services
         public async Task<Result<PaginatedResult<ProductDto>>> GetAllProductsAsync(ProductQueryParams queryParams)
         {
             var spec = new ProductWithTypeAndBrandSpec(queryParams);
+            var countspec = new ProductCountSpecifications(queryParams);
+
+
+            var Count = await _unitOfWork.GetRepository<Product, int>().CountAsync(countspec);
+
             var products = await _unitOfWork.GetRepository<Product, int>().GetAllAsync(spec);
            
             var data = _mapper.Map<IReadOnlyList<ProductDto>>(products);
-            var result = new PaginatedResult<ProductDto>(queryParams.PageIndex, queryParams.PageSize, data.Count, data);
+            var result = new PaginatedResult<ProductDto>(queryParams.PageIndex, queryParams.PageSize, Count, data);
             return Result<PaginatedResult<ProductDto>>.Ok(result);
         }
 

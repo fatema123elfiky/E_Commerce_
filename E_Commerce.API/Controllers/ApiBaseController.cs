@@ -11,7 +11,7 @@ namespace E_Commerce.API.Controllers
         public static ActionResult<T> ToActionResult<T>(Result<T> result)
         {
             if(result.IsSuccess)
-                return new OkObjectResult(result);
+                return new OkObjectResult(result.data);
 
             // to declare error cleanly
             return ToProblem(result.Errors);

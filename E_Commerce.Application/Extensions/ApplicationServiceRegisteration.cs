@@ -16,6 +16,8 @@ namespace E_Commerce.Application.Extensions
             // that line makes for all profiles in same project(assembly) to be injected in clr
             services.AddAutoMapper(c => { }, typeof(ApplicationServiceRegisteration).Assembly);
             services.AddScoped<IProductService, ProductService>();
+            services.AddScoped<IBasketService, BasketService>();
+            
             return services;
         }
     }
